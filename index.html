@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إدارة العيادة الطبية | د. ليلى سكاك</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1><i class="bi bi-hospital"></i> نظام إدارة العيادة الطبية</h1>
+            <p>بإشراف الباحثة: <strong>د. ليلى سكاك</strong></p>
+        </div>
+    </header>
+    
+    <main>
+        <!-- Navigation Tabs/Quick Actions -->
+        <div class="quick-actions card">
+            <div class="actions-grid">
+                <button id="show-patients" class="btn btn-outline active">
+                    <i class="bi bi-people"></i> سجل المرضى
+                </button>
+                <button id="show-diagnosis" class="btn btn-outline">
+                    <i class="bi bi-clipboard2-pulse"></i> التشخيص الذكي
+                </button>
+                <button id="show-appointments" class="btn btn-outline">
+                    <i class="bi bi-calendar-event"></i> المواعيد
+                </button>
+                <button id="show-billing" class="btn btn-outline">
+                    <i class="bi bi-calculator"></i> الحسابات
+                </button>
+            </div>
+        </div>
+
+        <!-- Patients Section -->
+        <section id="patient-section" class="card">
+            <div class="section-header">
+                <h2><i class="bi bi-person-lines-fill"></i> إدارة سجلات المرضى</h2>
+                <div class="header-tools">
+                    <button id="add-patient-btn" class="btn btn-primary">
+                        <i class="bi bi-person-plus"></i> مريض جديد
+                    </button>
+                    <div class="search-box">
+                        <i class="bi bi-search"></i>
+                        <input type="text" id="patient-search" placeholder="بحث باسم المريض أو الرقم الطبي...">
+                    </div>
+                </div>
+            </div>
+            
+            <div id="patient-list" class="patient-list">
+                <!-- Patients will be rendered here -->
+            </div>
+            
+            <div id="patient-form-container" class="modal-overlay" style="display:none;">
+                <!-- Form will be rendered here -->
+            </div>
+        </section>
+        
+        <!-- Diagnosis Section -->
+        <section id="diagnosis-section" class="card" style="display:none;">
+            <div class="section-header">
+                <h2><i class="bi bi-clipboard2-pulse"></i> نظام التشخيص الطبي المتكامل</h2>
+            </div>
+            <div id="diagnosis-content" class="diag-container">
+                <div class="empty-state">
+                    <i class="bi bi-person-check"></i>
+                    <p>يرجى اختيار مريض من القائمة لبدء جلسة تشخيص جديدة</p>
+                    <button class="btn btn-primary" onclick="document.getElementById('show-patients').click()">الذهاب لقائمة المرضى</button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Appointments placeholder -->
+        <section id="appointments-section" class="card" style="display:none;">
+            <h2><i class="bi bi-calendar-check"></i> المواعيد المجدولة</h2>
+            <div class="empty-state">
+                <i class="bi bi-calendar-x"></i>
+                <p>لا توجد مواعيد مجدولة حالياً</p>
+            </div>
+        </section>
+        
+        <!-- Billing placeholder -->
+        <section id="billing-section" class="card" style="display:none;">
+            <h2><i class="bi bi-cash-stack"></i> الفواتير والمدفوعات</h2>
+            <div class="empty-state">
+                <i class="bi bi-receipt"></i>
+                <p>سجل الحسابات فارغ</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- UI Utility CSS for temporary elements -->
+    <style>
+        .header-tools { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+        .search-box { position: relative; flex: 1; min-width: 250px; }
+        .search-box i { position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+        .search-box input { padding-right: 2.5rem; }
+        .actions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; }
+        .btn.active { background-color: var(--primary-color); color: white; }
+        .empty-state { text-align: center; padding: 3rem; color: var(--text-muted); }
+        .empty-state i { font-size: 4rem; display: block; margin-bottom: 1rem; opacity: 0.3; }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 2rem; }
+        .section-header { margin-bottom: 2rem; border-bottom: 1px solid #f1f5f9; padding-bottom: 1rem; }
+    </style>
+    
+    <script src="app.js"></script>
+</body>
+</html>
